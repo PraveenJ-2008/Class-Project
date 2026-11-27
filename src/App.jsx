@@ -13,6 +13,10 @@ import Calender from './pages/calender'
 import Register from './pages/register'
 
 import './App.css'
+import Admin from './pages/admin/adminlayout'
+import UserDetails from './pages/admin/userdetails'
+import AdminDashboard from './pages/admin/dashboard'
+import AdminSettings from './pages/admin/settings'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -22,7 +26,7 @@ function App() {
   const handlesubmit=(event)=>{
     event.preventDefault();
     console.log(email,password)
-  }
+  } 
 
   function print(){
   console.log("Printing statements")
@@ -42,6 +46,12 @@ function App() {
       <Route path="/Clients" element={<Clients/>}/>
       <Route path="/calender" element={<Calender/>}/>
       <Route path="/register" element={<Register/>}/>
+      
+      <Route path="/adminlayout" element={<Admin/>}>
+      <Route path="admindashboard" element={<AdminDashboard/>}/>
+      <Route path="adminsettings" element={<AdminSettings/>}/>
+      <Route path="userdetails" element={<UserDetails/>}/>
+      </Route>
         </Routes>
         </BrowserRouter>
     {/*
