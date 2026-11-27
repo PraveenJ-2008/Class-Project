@@ -46,11 +46,11 @@ function App() {
       <Route path="/Clients" element={<Clients/>}/>
       <Route path="/calender" element={<Calender/>}/>
       <Route path="/register" element={<Register/>}/>
-      
+
       <Route path="/adminlayout" element={<Admin/>}>
-      <Route path="admindashboard" element={<AdminDashboard/>}/>
-      <Route path="adminsettings" element={<AdminSettings/>}/>
-      <Route path="userdetails" element={<UserDetails/>}/>
+        <Route path="admindashboard" element={<AdminDashboard/>}/>
+        <Route path="adminsettings" element={<AdminSettings/>}/>
+        <Route path="userdetails" element={<UserDetails/>}/>
       </Route>
         </Routes>
         </BrowserRouter>

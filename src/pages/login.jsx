@@ -38,16 +38,22 @@ function Login() {
     }
 
     return (
-        <div>
-            <h1>Login Page</h1><br></br>
+        <div className="min-h-screen bg-green-100 flex justify-center items-center">
+            <form onSubmit={handlesubmit} className="bg-white w-96 p-8 rounded-lg shadow-lg">
+            
+            <h1 className="text-2xl font-bold text-center mb-6">Login Page</h1>
 
-            <form onSubmit={handlesubmit}>
-                <input type="text" placeholder="Enter username" name="username" onChange={handleChange}/>
-                <br /><br />
-                <input type="password" placeholder="Enter password" name="password" onChange={handleChange} />
-                <br /><br />
-                <button type="submit">Login</button>
-            </form>
+            
+            <label className="block font-medium mb-2">Username</label>
+            <input className="w-full border p-2 rounded mb-4 outline-none focus:border-blue-500" type="text" placeholder="Enter username" name="username" onChange={handleChange} />
+
+            <label className="block font-medium mb-2">Password</label>
+            <input className="w-full border p-2 rounded mb-5 outline-none focus:border-blue-500" type="password" placeholder="Enter password" name="password" onChange={handleChange} />
+
+            <button type="submit" className="w-full bg-blue-500 text-white p-2 rounded hover:bg-blue-600">Login</button>
+
+        </form>
+
         </div>
     )
 }
