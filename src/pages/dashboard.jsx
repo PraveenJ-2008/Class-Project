@@ -1,20 +1,25 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 
 function Dashboard(){
 
     const location = useLocation();
-    const[userdata,setuserdata] = useState("");
+    const[userdata,setUserdata] = useState("");
 
-    function displaydata(){
-        setuserdata(location.state);
-        console.log(userdata)
-    }
+    //function displaydata(){
+    //    setUserdata(location.state);
+    //   console.  log(userdata)
+    //}
 
+    useEffect(()=>{
+        setUserdata(location.state);
+    },[]);
     return(
         <div>
         <h1>Dashboard</h1>
-        <button onClick ={displaydata}>Button</button>
+        <button> {userdata?.username}</button><br></br>
+        <button>{userdata?.password}</button>
+        
         </div>
     );
 }
