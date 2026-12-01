@@ -1,3 +1,4 @@
+//MongoDB database-ah backend-oda connect pannirukkaru.
 const mongoose = require("mongoose")
 
 const connectDB = async ()=> {
