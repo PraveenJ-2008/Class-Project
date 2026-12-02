@@ -98,6 +98,7 @@ const loginuser = async (req, res) => {
             expiresIn:process.env.JWT_EXPIRES
         }   
      )
+     console.log(token)
 
 
         return res.status(200).json({
