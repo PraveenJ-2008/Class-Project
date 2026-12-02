@@ -1,5 +1,7 @@
 const User = require("../models/user")
 const bcrypt = require("bcrypt")
+const JWT = require("jsonwebtoken")
+
 //registerUser() : New user register pannum.
 const registerUser = async (req, res) => {
     try {
@@ -15,7 +17,7 @@ const registerUser = async (req, res) => {
         const existingUser = await User.findOne({ email })
 
         if (existingUser) {
-            return res.status(409).json({
+            return res.status(400).json({
                 success: false,
                 exist: true,
                 message: "User already exists",
@@ -87,10 +89,21 @@ const loginuser = async (req, res) => {
                 message: "Password is wrong"
             });
         }
+        console.log("JWT_EXPIRES:", process.env.JWT_EXPIRES);
+        const token = JWT.sign({
+            id : user._id,
+            role:"user"
+        },
+        process.env.JWT_SECRET,{
+            expiresIn:process.env.JWT_EXPIRES
+        }   
+     )
+
 
         return res.status(200).json({
             success: true,
             message: "Login success",
+            token :token,
             data: {
                 id: user._id,
                 name: user.name,
