@@ -102,8 +102,7 @@ const loginuser = async (req, res,next) => {
             token :token,
             data: {
                 id: user._id,
-                name: user.name,
-                
+                name: user.name,               
                 email: user.email,
                 age: user.age
             }
