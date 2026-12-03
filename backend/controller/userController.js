@@ -89,7 +89,7 @@ const loginuser = async (req, res) => {
                 message: "Password is wrong"
             });
         }
-        console.log("JWT_EXPIRES:", process.env.JWT_EXPIRES);
+       
         const token = JWT.sign({
             id : user._id,
             role:"user"
