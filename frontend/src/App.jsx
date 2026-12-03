@@ -42,7 +42,7 @@ function App() {
       <Route path="/tasks" element={<Tasks/>} />
       <Route path="/team" element={<Team/>}/>
       <Route path="/settings" element={<Settings/>} />
-      <Route path="/Dashboard" element={<Dashboard/>}/>
+      <Route path="/dashboard" element={<Dashboard/>}/>
       <Route path="/Clients" element={<Clients/>}/>
       <Route path="/calender" element={<Calender/>}/>
       <Route path="/register" element={<Register/>}/>

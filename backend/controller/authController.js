@@ -3,7 +3,7 @@ const bcrypt = require("bcrypt")
 const JWT = require("jsonwebtoken")
 
 //registerUser() : New user register pannum.
-const registerUser = async (req, res) => {
+const registerUser = async (req, res,next) => {
     try {
         const { name, email, password, age } = req.body
 
@@ -57,18 +57,13 @@ const registerUser = async (req, res) => {
             data: error.message
         });
     }
-
-    return res.status(500).json({
-        success: false,
-        message: "Registration failed",
-        data: error.message
-    });
+next(error);
 }
 }
 
 //findOne() use panni existing user check pannirukkaru. save() use panni database-la store pannirukkaru.
 
-const loginuser = async (req, res) => {
+const loginuser = async (req, res,next) => {
     try {
         const { email, password } = req.body;
         const user = await User.findOne({ email });
@@ -114,13 +109,9 @@ const loginuser = async (req, res) => {
             }
         });
 
-    } catch (error) {
-    return res.status(500).json({
-        success: false,
-        message: "Login failed",
-        data: error.message
-    });
-}
+    } catch(error){
+        next(error);
+    }
 }
 
 module.exports = { registerUser, loginuser};

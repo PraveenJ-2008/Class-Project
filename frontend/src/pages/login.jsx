@@ -26,24 +26,26 @@ function Login() {
             const response = await API.post("/api/users/login", logindata);
 
             if (response.data.success === true) {
-                localStorage.setItem("token",response.data.token)
-                const decode=jwtDecode(response.data.token)
+                localStorage.setItem("token", response.data.token)
+                const decode = jwtDecode(response.data.token)
                 console.log(decode)
 
-                if(decode.role=="admin"){
-                alert("Login Success");
-                navigate("/adminlayout/admindashboard",{state:response.data.user})
-                }else{
-                alert("login success")
-                navigate("/dashboard", {
-                    state: response.data.user
-                });
-            }
+                if (decode.role == "admin") {
+                    alert("Login Success");
+                    navigate("/adminlayout/admindashboard", { state: response.data.data })
+                } else {
+                    alert("login success")
+                    navigate("/dashboard", {
+                        state: response.data.data
+                    });
+                }
             }
         }
         catch (error) {
             alert(error.response?.data?.message || "Login Failed");
-            console.log(error);
+
+            console.log("Status Code:", error.response?.status);
+            console.log("Backend Response:", error.response?.data);
         }
     }
 
