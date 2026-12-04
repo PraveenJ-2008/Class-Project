@@ -43,7 +43,6 @@ function Login() {
         }
         catch (error) {
             alert(error.response?.data?.message || "Login Failed");
-
             console.log("Status Code:", error.response?.status);
             console.log("Backend Response:", error.response?.data);
         }
