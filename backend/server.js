@@ -15,6 +15,7 @@ connectDB()
  
 const allowedorigins = [
     "http://localhost:5173",
+    "class-project-three-indol.vercel.app"
     
 ]
 
