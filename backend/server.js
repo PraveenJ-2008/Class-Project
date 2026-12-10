@@ -1,6 +1,6 @@
 const express = require("express")
 const cors = require("cors")
-
+const taskRoutes = require("./routes/taskRoutes");
 const connectDB = require("./config/db")
 const dotenv = require("dotenv")
 dotenv.config()
@@ -46,7 +46,7 @@ app.use(express.json())
 
 app.use("/api/users",limiter,userRoutes)
 app.use("/api/users",limiter,authRoutes)
-
+app.use("/api/tasks", taskRoutes);
 app.use(errormiddleware)
 
 app.listen(5001, () => {
