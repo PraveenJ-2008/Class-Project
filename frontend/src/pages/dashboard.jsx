@@ -1,13 +1,13 @@
-import { Link } from "react-router-dom";
 import { useEffect, useState } from 'react'
 import API from "../components/api";
+import { useNavigate } from "react-router-dom";
 
 function Dashboard() {
 
     const [userdata, setUserdata] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
-
+    const navigate = useNavigate();
     useEffect(() => {
 
         const fetchUser = async () => {
@@ -83,12 +83,20 @@ function Dashboard() {
                 </p>
 
                 {/* My Tasks Button */}
-                <Link
-                    to="/tasks"
+                <button
+                    onClick={() => navigate("/tasks")}
                     className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-5 py-3 font-semibold text-white shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-lg"
                 >
                     📋 Manage My Tasks →
-                </Link>
+                </button>
+
+                {/* My Team Button */}
+                <button
+                    onClick={() => navigate("/team")}
+                    className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-green-600 to-emerald-600 px-5 py-3 font-semibold text-white shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-lg"
+                >
+                    👥 Manage My Team →
+                </button>
 
             </div>
 

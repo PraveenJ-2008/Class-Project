@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import API from "../components/api";
 
 function Team() {
@@ -13,6 +14,30 @@ function Team() {
     const [teams, setTeams] = useState([]);
     const [invitations, setInvitations] = useState([]);
     const [loading, setLoading] = useState(false);
+    const [currentUserId, setCurrentUserId] = useState("");
+
+    const navigate = useNavigate();
+
+    // Fetch Current User
+    const fetchCurrentUser = async () => {
+        try {
+            const token = localStorage.getItem("token");
+
+            const response = await API.get(
+                "/api/users/getUserById",
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                }
+            );
+
+            setCurrentUserId(response.data.data._id);
+
+        } catch (error) {
+            console.log(error.response?.data || error);
+        }
+    };
 
     // Fetch My Teams
     const fetchMyTeams = async () => {
@@ -56,10 +81,11 @@ function Team() {
         }
     };
 
-    // Load Teams and Invitations
+    // Load Teams, Invitations and Current User
     useEffect(() => {
         fetchMyTeams();
         fetchInvitations();
+        fetchCurrentUser();
     }, []);
 
     // Create Team
@@ -345,16 +371,16 @@ function Team() {
                                 {team.members.map((member) => (
 
                                     <div
-                                        key={member.userId._id}
+                                        key={member.userId?._id}
                                         className="border-b py-2"
                                     >
 
                                         <p className="font-medium">
-                                            {member.userId.name}
+                                            {member.userId?.name}
                                         </p>
 
                                         <p className="text-sm text-gray-500">
-                                            {member.userId.email}
+                                            {member.userId?.email}
                                         </p>
 
                                         <span className="text-xs text-blue-600">
@@ -364,6 +390,25 @@ function Team() {
                                     </div>
 
                                 ))}
+
+                                {/* Leader Only Manage Projects Button */}
+
+                                {team.members.some(
+                                    (member) =>
+                                        member.userId?._id === currentUserId &&
+                                        member.role === "Leader"
+                                ) && (
+
+                                    <button
+                                        onClick={() =>
+                                            navigate(`/projects?teamId=${team._id}`)
+                                        }
+                                        className="mt-5 w-full rounded-lg bg-purple-600 px-4 py-3 font-semibold text-white hover:bg-purple-700"
+                                    >
+                                        Manage Projects →
+                                    </button>
+
+                                )}
 
                                 {/* Invite Member */}
 

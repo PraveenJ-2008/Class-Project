@@ -1,7 +1,7 @@
 const reatelimit = require("express-rate-limit");
 const limiter = reatelimit({
     windowMs:1*60*1000,
-    limit :5,
+    limit :500,
     message:{
         limit:50,
         message:{

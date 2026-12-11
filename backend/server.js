@@ -5,6 +5,7 @@ const connectDB = require("./config/db")
 const dotenv = require("dotenv")
 dotenv.config()
 
+const projectRoutes = require("./routes/projectRoutes");
 const teamRoutes = require("./routes/teamRoutes");
 const userRoutes = require("./routes/userRoutes")
 const authRoutes = require("./routes/authRoutes")
@@ -44,7 +45,7 @@ app.use(express.json())
 
 //app.use("/api/users/login",limiter)
 //app.use("/api/users/register",limiter)
-
+app.use("/api/projects", projectRoutes);
 app.use("/api/users",limiter,userRoutes)
 app.use("/api/users",limiter,authRoutes)
 app.use("/api/tasks", taskRoutes);
