@@ -46,7 +46,7 @@ function App() {
           preset="sakura"
           count={100}
           speed={2}
-          layer="behind"
+          layer="front"
         />
 
         {/* All Routes */}

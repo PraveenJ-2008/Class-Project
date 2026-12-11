@@ -5,6 +5,7 @@ const connectDB = require("./config/db")
 const dotenv = require("dotenv")
 dotenv.config()
 
+const teamRoutes = require("./routes/teamRoutes");
 const userRoutes = require("./routes/userRoutes")
 const authRoutes = require("./routes/authRoutes")
 const errormiddleware = require("./middleware/errorhandlingmiddleware")
@@ -47,6 +48,7 @@ app.use(express.json())
 app.use("/api/users",limiter,userRoutes)
 app.use("/api/users",limiter,authRoutes)
 app.use("/api/tasks", taskRoutes);
+app.use("/api/teams", teamRoutes);
 app.use(errormiddleware)
 
 app.listen(5001, () => {
